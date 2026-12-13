@@ -2,6 +2,7 @@ package com.example.techstore.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -12,7 +13,10 @@ import com.example.techstore.model.Product
 import com.example.techstore.ui.components.ProductCard
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    onOpenProduct: () -> Unit,
+    onOpenFavorites: () -> Unit
+) {
     val laptop = Product(
         id = 1,
         name = "Ноутбук",
@@ -36,7 +40,18 @@ fun HomeScreen() {
             text = "Каталог электроники",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = 24.dp))
+            modifier = Modifier.padding(top = 24.dp)
+        )
+        Button(
+            onClick = onOpenProduct
+        ) {
+            Text("Открыть товар")
+        }
+        Button(
+            onClick = onOpenFavorites
+        ) {
+            Text("Избранное")
+        }
 
         ProductCard(
             product = laptop
